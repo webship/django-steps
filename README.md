@@ -580,6 +580,10 @@ roles, labels and messages noted, and the signal it gives while it loads or save
 found. The failures of the first runs went back to the browser before the step
 changed.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The polls app the build script writes is the
