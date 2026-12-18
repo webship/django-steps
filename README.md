@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/django-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/django-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/django-steps) · [GitHub](https://github.com/webship/django-steps) · [Issues](https://github.com/webship/django-steps/issues) · [Releases](https://github.com/webship/django-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/django-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing the Django admin, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -266,8 +270,12 @@ link and "Show counts").
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/django-steps
+npm install --save-dev webship-js @webship-js/django-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-django`](https://webship.co/docs/webship-workspace/1.0.x/plugins/django) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-django#install).
 
 ## How the steps find things and wait
 
@@ -302,6 +310,18 @@ npm install --save-dev @webship-js/django-steps
   the scenario again, instead of blaming the scenario. A login is sent again once.
 - **Failures say what was found.** `The "By category" filter offers no "History".
   It offers: "All", "Food", "Music", …` with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Django (the build makes them with its own tools).
+
+| User | Role in Django | What they can do |
+| --- | --- | --- |
+| `administrator` | superuser | Everything |
+| `editor` | staff + group Editors | Add/change/delete/view app objects |
+| `viewer` | staff + group Viewers | View app objects |
+
+Roles as Django documents them: https://docs.djangoproject.com/en/stable/topics/auth/default/
 
 ## Accounts
 
